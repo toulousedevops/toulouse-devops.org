@@ -385,6 +385,29 @@
       "tags": ["securite-ia", "finops", "ia", "saif", "prompt-optimization", "cloud"],
       "meetupUrl": "https://www.meetup.com/toulouse-devops/events/315099030/",
       "image": "/static/img/events/meetup-20-16juin2026.png",
+      "status": "past"
+    },
+    {
+      "id": "meetup-21",
+      "title": "Créer son premier HomeLab : apprendre, bidouiller et s'auto-héberger",
+      "description": "Toulouse DevOps s'invite au DevFest Toulouse, dans la track Communauté ! Un vieil ordinateur portable suffit pour héberger vos photos, vos fichiers, votre médiathèque et bien plus grâce aux logiciels libres. Matteo Planchet montre comment démarrer son HomeLab, quels outils libres utiliser et quels services valent vraiment le coup. L'objectif n'est pas de construire un mini-datacenter, mais un terrain de jeu pour apprendre, expérimenter et reprendre un peu le contrôle de ses données.",
+      "date": "2026-11-19T14:15:00+01:00",
+      "endDate": "2026-11-19T15:00:00+01:00",
+      "location": {
+        "name": "Diagora (DevFest Toulouse)",
+        "address": "150 Rue Pierre Gilles de Gennes, 31670 Labège",
+        "city": "Labège"
+      },
+      "talks": [
+        { "title": "Créer son premier HomeLab : apprendre, bidouiller et s'auto-héberger", "speaker": "Matteo Planchet", "duration": 45 }
+      ],
+      "tags": ["homelab", "self-hosting", "logiciels-libres", "devfest"],
+      "meetupUrl": "https://devfesttoulouse.fr",
+      "image": "/static/img/events/meetup-21-19nov2026.png",
+      "externalOrganizer": {
+        "name": "DevFest Toulouse",
+        "url": "https://devfesttoulouse.fr"
+      },
       "status": "upcoming"
     }
   ]

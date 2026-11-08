@@ -131,6 +131,11 @@ interface Event {
   tags: string[];                // Ex: ["kubernetes", "gitops"]
   meetupUrl: string;
   status: "upcoming" | "past";
+  image?: string;                // Event visual, e.g. "/static/img/events/meetup-21-19nov2026.png"
+  externalOrganizer?: {          // Third-party host (e.g. DevFest): JSON-LD names it and drops the free offer
+    name: string;
+    url: string;
+  };
 }
 ```
 

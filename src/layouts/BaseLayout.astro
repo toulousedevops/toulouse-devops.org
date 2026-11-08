@@ -85,16 +85,20 @@ const eventsSchema = upcomingEvents.map(event => ({
   },
   "organizer": {
     "@type": "Organization",
-    "name": siteData.name,
-    "url": siteData.url
+    "name": event.externalOrganizer?.name ?? siteData.name,
+    "url": event.externalOrganizer?.url ?? siteData.url
   },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": event.meetupUrl
-  },
+  // Our own meetups are free; for third-party hosted events the price is
+  // set by the host, so we don't advertise an offer we can't vouch for.
+  ...(event.externalOrganizer ? {} : {
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "url": event.meetupUrl
+    }
+  }),
   "image": imageURL
 }));
 ---
