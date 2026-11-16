@@ -1,44 +1,67 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Logo files available for download
-const logoSvg = '/static/img/logo-toulouse-devops.svg';
-const logoPng = '/static/img/logo-toulouse-devops-2026-512px-transparent.png';
+// Brand assets are generated in the toulousedevops-brand repository and
+// copied here with `make sync-site` (public/static/brand/ and
+// src/data/brand-palette.json). Do not edit those files by hand.
+import palette from '../data/brand-palette.json';
 
-// Brand color palette (charte graphique Toulouse DevOps)
-const colorGroups = [
+const brand = '/static/brand';
+const logoPng = `${brand}/png/toulouse-devops-logo-512px.png`;
+
+type Download = { label: string; href: string; hint: string };
+const downloadGroups: { title: string; items: Download[] }[] = [
   {
-    title: 'Couleurs principales',
-    colors: [
-      { name: 'Bleu principal', hex: '#0e2d5a', usage: 'Titres, éléments principaux, footer', dark: true },
-      { name: 'Rouge accent', hex: '#c83737', usage: 'CTA, badges, éléments d’attention', dark: true },
+    title: 'Logo',
+    items: [
+      { label: 'SVG', href: `${brand}/toulouse-devops-logo.svg`, hint: 'Vectoriel, textes vectorisés' },
+      { label: 'PDF', href: `${brand}/toulouse-devops-logo.pdf`, hint: 'Imprimeurs, outils bureautiques' },
+      { label: 'PNG 512 px', href: `${brand}/png/toulouse-devops-logo-512px.png`, hint: 'Fond transparent' },
+      { label: 'PNG 2048 px', href: `${brand}/png/toulouse-devops-logo-2048px.png`, hint: 'Fond transparent' },
+      { label: 'PNG 512 px fond blanc', href: `${brand}/png/toulouse-devops-logo-512px-white.png`, hint: 'Outils sans transparence' },
+      { label: 'PNG 2048 px fond blanc', href: `${brand}/png/toulouse-devops-logo-2048px-white.png`, hint: 'Outils sans transparence' },
     ],
   },
   {
-    title: 'Déclinaisons du bleu',
-    colors: [
-      { name: 'Bleu clair', hex: '#1a4a8a', usage: 'Hover, liens, accents secondaires', dark: true },
-      { name: 'Bleu pâle', hex: '#e8eef5', usage: 'Fonds de sections, cartes', dark: false },
+    title: 'Symbole seul',
+    items: [
+      { label: 'SVG', href: `${brand}/toulouse-devops-mark.svg`, hint: 'Avatars, favicons, stickers' },
+      { label: 'PNG 512 px', href: `${brand}/png/toulouse-devops-mark-512px.png`, hint: 'Fond transparent' },
+      { label: 'PNG 1024 px', href: `${brand}/png/toulouse-devops-mark-1024px.png`, hint: 'Fond transparent' },
     ],
   },
   {
-    title: 'Déclinaisons du rouge',
-    colors: [
-      { name: 'Rouge clair', hex: '#e85555', usage: 'Hover sur CTA', dark: true },
-      { name: 'Rouge pâle', hex: '#fdf2f2', usage: 'Alertes, notifications', dark: false },
+    title: 'Palette',
+    items: [
+      { label: 'CSS', href: `${brand}/colors/palette.css`, hint: 'Variables --tdo-*' },
+      { label: 'SCSS', href: `${brand}/colors/palette.scss`, hint: 'Variables $tdo-*' },
+      { label: 'JSON', href: `${brand}/colors/palette.json`, hint: 'Hex + RGB' },
+      { label: 'GPL', href: `${brand}/colors/toulouse-devops.gpl`, hint: 'GIMP / Inkscape' },
     ],
   },
   {
-    title: 'Neutres',
-    colors: [
-      { name: 'Gris texte', hex: '#374151', usage: 'Corps de texte', dark: true },
-      { name: 'Gris clair', hex: '#6b7280', usage: 'Texte secondaire, légendes', dark: true },
-      { name: 'Fond de page', hex: '#fafbfc', usage: 'Background général', dark: false },
-      { name: 'Surface', hex: '#ffffff', usage: 'Cartes, conteneurs', dark: false },
-      { name: 'Bordure', hex: '#e5e7eb', usage: 'Bordures, séparateurs', dark: false },
+    title: 'Kakemono 85 × 200 cm',
+    items: [
+      { label: 'PDF imprimeur', href: `${brand}/kakemono/toulouse-devops-kakemono-85x200.pdf`, hint: 'Vectoriel, prêt à imprimer' },
+      { label: 'Aperçu PNG', href: `${brand}/kakemono/toulouse-devops-kakemono-preview.png`, hint: 'Pour visualiser' },
     ],
   },
 ];
+
+// Brand color palette, grouped by the "group" field of the brand repository
+const groupTitles: Record<string, string> = {
+  main: 'Couleurs principales',
+  blue: 'Déclinaisons du bleu',
+  web: 'Bleus de l’interface web',
+  red: 'Déclinaisons du rouge',
+  neutral: 'Neutres',
+};
+const colorGroups = Object.entries(groupTitles).map(([group, title]) => ({
+  title,
+  colors: Object.values(palette)
+    .filter((c) => c.group === group)
+    .map((c) => ({ name: c.name, hex: c.hex, usage: c.usage_fr })),
+}));
 ---
 
 <BaseLayout
@@ -105,32 +128,30 @@ const colorGroups = [
       </div>
 
       <!-- Downloads -->
-      <div class="flex flex-wrap gap-3 mt-6">
-        <a
-          href={logoSvg}
-          download
-          class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-light transition-colors"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          Logo SVG
-        </a>
-        <a
-          href={logoPng}
-          download
-          class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-medium hover:bg-primary-light transition-colors"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          Logo PNG (512px)
-        </a>
+      <div class="mt-8 space-y-6">
+        {downloadGroups.map((group) => (
+          <div>
+            <h3 class="text-lg font-heading font-semibold text-primary mb-3">{group.title}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {group.items.map((item) => (
+                <a
+                  href={item.href}
+                  download
+                  class="flex items-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 shadow-card hover:shadow-card-hover transition-shadow"
+                >
+                  <svg class="w-5 h-5 shrink-0 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                  </svg>
+                  <span>
+                    <span class="block font-medium text-text">{item.label}</span>
+                    <span class="block text-xs text-text-light">{item.hint}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-      <p class="mt-3 text-sm text-text-light">
-        SVG vectoriel pour l’impression et les grandes tailles, PNG transparent
-        pour le web et les réseaux sociaux.
-      </p>
     </section>
 
     <!-- Usage rules -->
@@ -228,6 +249,12 @@ const colorGroups = [
       <h2 id="colors-heading" class="text-2xl font-heading font-bold text-primary mb-2">
         Couleurs
       </h2>
+      <p class="text-text-light mb-2">
+        Le <strong class="text-text">Bleu principal</strong> est celui du logo :
+        utilise-le pour le print et tout ce qui accompagne le logo. Le site web
+        utilise une variante plus lumineuse, le <strong class="text-text">Bleu web</strong>,
+        mieux adaptée aux écrans.
+      </p>
       <p class="text-text-light mb-8">
         Clique sur une couleur pour copier son code hexadécimal.
       </p>

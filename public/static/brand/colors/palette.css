@@ -1,0 +1,16 @@
+/* Toulouse DevOps brand palette */
+:root {
+  --tdo-primary: #0e2d5a; /* Bleu principal – Logo, print, titles */
+  --tdo-accent: #c83737; /* Rouge accent – CTAs, badges, attention elements */
+  --tdo-primary-light: #1a4a8a; /* Bleu clair – Hover, links, secondary accents (print) */
+  --tdo-primary-pale: #e8eef5; /* Bleu pâle – Section backgrounds, cards */
+  --tdo-web-primary: #1a4580; /* Bleu web – Main UI blue on the website (titles, buttons, footer) */
+  --tdo-web-primary-light: #2660a8; /* Bleu web clair – Hover and links on the website */
+  --tdo-accent-light: #e85555; /* Rouge clair – CTA hover */
+  --tdo-accent-pale: #fdf2f2; /* Rouge pâle – Alerts, notifications */
+  --tdo-text: #374151; /* Gris texte – Body text */
+  --tdo-text-light: #6b7280; /* Gris clair – Secondary text, captions */
+  --tdo-background: #fafbfc; /* Fond de page – Page background */
+  --tdo-surface: #ffffff; /* Surface – Cards, containers */
+  --tdo-border: #e5e7eb; /* Bordure – Borders, separators */
+}

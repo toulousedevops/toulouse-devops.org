@@ -14,11 +14,18 @@ Site web de l'association **Toulouse DevOps**. Nous organisons des rencontres "M
 
 ## Charte graphique
 
+> The brand (logo, palette, print material) is maintained in the sibling
+> `toulousedevops-brand` repository. Its `make sync-site` target copies the
+> generated files into `public/static/brand/` and `src/data/brand-palette.json`,
+> which drive the `/brand` page. Never edit those files here; change the brand
+> repository and re-sync. The site theme (`src/styles/global.css`) uses the
+> "web" blues of the palette (`web-primary`, `web-primary-light`).
+
 ### Couleurs principales (logo)
 
 | Nom | Hex | Usage |
 |-----|-----|-------|
-| Bleu principal | `#0e2d5a` | Titres, éléments principaux, footer |
+| Bleu principal | `#0e2d5a` | Logo, impression, titres |
 | Rouge accent | `#c83737` | CTA, badges, éléments d'attention |
 
 ### Déclinaisons du bleu
@@ -27,6 +34,8 @@ Site web de l'association **Toulouse DevOps**. Nous organisons des rencontres "M
 |-----|-----|-------|
 | Bleu clair | `#1a4a8a` | Hover, liens, accents secondaires |
 | Bleu pâle | `#e8eef5` | Fonds de sections, cartes |
+| Bleu web | `#1a4580` | Bleu principal du site (`--color-primary`) |
+| Bleu web clair | `#2660a8` | Survol et liens du site (`--color-primary-light`) |
 
 ### Déclinaisons du rouge
 
@@ -51,8 +60,8 @@ Le site supporte 3 modes : **light**, **dark** et **system** (par défaut).
 
 | Variable | Light | Dark |
 |----------|-------|------|
-| `--color-primary` | `#0e2d5a` | `#5b8fd9` |
-| `--color-primary-light` | `#1a4a8a` | `#7ba7e8` |
+| `--color-primary` | `#1a4580` | `#5b8fd9` |
+| `--color-primary-light` | `#2660a8` | `#7ba7e8` |
 | `--color-primary-pale` | `#e8eef5` | `#1e3a5f` |
 | `--color-accent` | `#c83737` | `#e85555` |
 | `--color-text` | `#374151` | `#e5e7eb` |
@@ -76,8 +85,8 @@ Le thème est géré via :
 ### Composants
 
 - **CTA principal** : fond rouge `#c83737`, texte blanc, coins arrondis 8px
-- **Bouton secondaire** : fond bleu `#0e2d5a`, texte blanc
-- **Bouton outline** : bordure bleu `#0e2d5a`, fond transparent
+- **Bouton secondaire** : fond bleu `#1a4580`, texte blanc
+- **Bouton outline** : bordure bleu `#1a4580`, fond transparent
 - **Badges thématiques** : fond bleu pâle, texte bleu
 - **Cartes** : fond blanc, coins arrondis 12px, ombre légère
 

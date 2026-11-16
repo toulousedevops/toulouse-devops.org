@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand palette: see src/data/brand-palette.json (synced from toulousedevops-brand).
+     The primary blues are the palette's "web" variants, brighter than the logo blue. */
   /* Couleurs principales */
   --color-primary: #1a4580;
   --color-primary-light: #2660a8;
