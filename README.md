@@ -132,6 +132,17 @@ Le site génère des fichiers statiques. Il peut être déployé sur n'importe q
 - GitHub Pages
 - etc.
 
-## Licence
+## License
 
-MIT - Toulouse DevOps
+- **Code** (Astro sources, components, scripts, configuration): [Apache License 2.0](LICENSE).
+- **Content** (texts, event descriptions, illustrations by Toulouse DevOps): [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CONTENT), credited as "Toulouse DevOps".
+
+The following are **excluded** from both licenses and remain the property of their authors:
+
+- speaker biographies and presentations, including the parts of event descriptions that introduce speakers;
+- event photos (`public/static/img/events/`);
+- sponsor and partner logos and names (`public/static/img/bleemeo_logo_*`, `src/data/sponsors.json`).
+
+The Toulouse DevOps logo and brand files (`public/static/brand/`) come from the
+`toulousedevops-brand` repository and are CC BY 4.0. The license grants no
+trademark rights: see the usage rules on <https://toulouse-devops.org/brand/>.
